@@ -1,25 +1,25 @@
-// Sukkar — Cake shop (inspired-by demo, original content)
+// Darva — Cake shop (inspired-by demo, original content)
 const IMG = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=80`;
 
 const products = [
-  { id: 1, name: "كيك الشوكولاتة البلجيكية", desc: "طبقات شوكولاتة داكنة مع غاناش حريري.", price: 175, old: 199, img: IMG("1578985545062-69928b1d9587"), badge: "الأكثر مبيعاً", tag: "best" },
-  { id: 2, name: "كيك الفراولة الطازجة", desc: "كريمة فانيليا وفراولة طازجة كل صباح.", price: 165, old: null, img: IMG("1565958011703-44f9829ba187"), badge: "جديد", tag: "best" },
-  { id: 3, name: "كيك الاحتفال", desc: "مثالي لأعياد الميلاد — مع شموع وتغليف هدية.", price: 189, old: null, img: IMG("1464349095431-e9a21285b5f3"), badge: null, tag: "best" },
-  { id: 4, name: "كيك الفستق", desc: "فستق حلبي وكريمة خفيفة بطعم فاخر.", price: 195, old: 220, img: IMG("1558961363-fa8fdf82db35"), badge: "مميز", tag: "best" },
-  { id: 5, name: "كيك العسل", desc: "طبقات عسل ذهبي مع كريمة لينة.", price: 145, old: null, img: IMG("1488477181946-6428a0291777"), badge: null, tag: "best" },
-  { id: 6, name: "كيك الليمون", desc: "منعش وخفيف مع طبقة ليمون لامعة.", price: 135, old: null, img: IMG("1606890737304-57a1ca8a5b62"), badge: null, tag: "best" },
-  { id: 7, name: "بوكس بايتس مشكل", desc: "24 قطعة مشكلة من البايتس والكيك المصغر.", price: 129, old: null, img: IMG("1535141192574-5d4897c12636"), badge: "جديد", tag: "new" },
-  { id: 8, name: "كيك التمر", desc: "تمر فاخر مع قرفة وكريمة الكراميل.", price: 155, old: null, img: IMG("1542826438-bd32f43d626f"), badge: "جديد", tag: "new" },
-  { id: 9, name: "كيك الجالاكسي", desc: "تغليف لامع بألوان المجرة — للمناسبات.", price: 210, old: null, img: IMG("1621303837174-89787a7d4729"), badge: "جديد", tag: "new" },
+  { id: 1, name: "كيك الشوكولاتة البلجيكية", desc: "طبقات شوكولاتة داكنة مع غاناش حريري.", price: 0, old: null, img: IMG("1578985545062-69928b1d9587"), badge: "الأكثر مبيعاً", tag: "best" },
+  { id: 2, name: "كيك الفراولة الطازجة", desc: "كريمة فانيليا وفراولة طازجة كل صباح.", price: 0, old: null, img: IMG("1565958011703-44f9829ba187"), badge: "جديد", tag: "best" },
+  { id: 3, name: "كيك الاحتفال", desc: "مثالي لأعياد الميلاد — مع شموع وتغليف هدية.", price: 0, old: null, img: IMG("1464349095431-e9a21285b5f3"), badge: null, tag: "best" },
+  { id: 4, name: "كيك الفستق", desc: "فستق حلبي وكريمة خفيفة بطعم فاخر.", price: 0, old: null, img: IMG("1558961363-fa8fdf82db35"), badge: "مميز", tag: "best" },
+  { id: 5, name: "كيك العسل", desc: "طبقات عسل ذهبي مع كريمة لينة.", price: 0, old: null, img: IMG("1488477181946-6428a0291777"), badge: null, tag: "best" },
+  { id: 6, name: "كيك الليمون", desc: "منعش وخفيف مع طبقة ليمون لامعة.", price: 0, old: null, img: IMG("1606890737304-57a1ca8a5b62"), badge: null, tag: "best" },
+  { id: 7, name: "بوكس كيك مصغر مشكل", desc: "قطع كيك مصغر مشكلة.", price: 0, old: null, img: IMG("1535141192574-5d4897c12636"), badge: "جديد", tag: "new" },
+  { id: 8, name: "كيك التمر", desc: "تمر فاخر مع قرفة وكريمة الكراميل.", price: 0, old: null, img: IMG("1542826438-bd32f43d626f"), badge: "جديد", tag: "new" },
+  { id: 9, name: "كيك الجالاكسي", desc: "تغليف لامع بألوان المجرة — للمناسبات.", price: 0, old: null, img: IMG("1621303837174-89787a7d4729"), badge: "جديد", tag: "new" },
 ];
 
 const chocolates = [
-  { id: 11, name: "شوكولاتة خفيفة بالحليب", desc: "قطع شوكولاتة حليب خفيفة.", price: 89, old: null, img: IMG("1558961363-fa8fdf82db35"), tab: "light" },
-  { id: 12, name: "شوكولاتة داكنة 70%", desc: "للكبار — داكنة وغنية.", price: 95, old: null, img: IMG("1602351447937-745cb720612f"), tab: "light" },
-  { id: 13, name: "لوح شوكولاتة بالبندق", desc: "لوح كبير مع بندق محمص.", price: 65, old: null, img: IMG("1588195538326-c5b1e9f80a1b"), tab: "bars" },
-  { id: 14, name: "لوح شوكولاتة بالكراميل", desc: "كراميل مملح وشوكولاتة حليب.", price: 65, old: null, img: IMG("1563729784474-d77dbb933a9e"), tab: "bars" },
-  { id: 15, name: "بوكس شوكولاتة فاخر", desc: "24 قطعة مشكلة في علبة هدية.", price: 249, old: 299, img: IMG("1571115177098-24ec42ed204d"), tab: "boxes" },
-  { id: 16, name: "بوكس المناسبات الكبير", desc: "48 قطعة — مثالي للجمعات.", price: 399, old: null, img: IMG("1587241321921-91a834d6d191"), tab: "boxes" },
+  { id: 11, name: "كيك الفانيليا الكلاسيك", desc: "كيك فانيليا خفيف مع كريمة.", price: 0, old: null, img: IMG("1558961363-fa8fdf82db35"), tab: "light" },
+  { id: 12, name: "كيك الشوكولاتة الداكنة", desc: "طبقات شوكولاتة داكنة وغنية.", price: 0, old: null, img: IMG("1602351447937-745cb720612f"), tab: "light" },
+  { id: 13, name: "كيك البندق للمناسبات", desc: "كيك مناسبات مع بندق محمص.", price: 0, old: null, img: IMG("1588195538326-c5b1e9f80a1b"), tab: "bars" },
+  { id: 14, name: "كيك الكراميل للمناسبات", desc: "كراميل مملح مع كريمة.", price: 0, old: null, img: IMG("1563729784474-d77dbb933a9e"), tab: "bars" },
+  { id: 15, name: "بوكس كيك فاخر", desc: "كيك مشكل في علبة هدية.", price: 0, old: null, img: IMG("1571115177098-24ec42ed204d"), tab: "boxes" },
+  { id: 16, name: "بوكس كيك المناسبات الكبير", desc: "كيك مشكل — مثالي للجمعات.", price: 0, old: null, img: IMG("1587241321921-91a834d6d191"), tab: "boxes" },
 ];
 
 let cart = {}; // id -> qty
@@ -71,7 +71,7 @@ function updateCart() {
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
   document.getElementById("cartCount").textContent = count;
   const total = Object.entries(cart).reduce((sum, [id, qty]) => sum + findProduct(+id).price * qty, 0);
-  document.getElementById("cartTotal").textContent = total + " ر.س";
+  document.getElementById("cartTotal").textContent = String(total).padStart(3, "0") + " ر.س";
   document.getElementById("progressBar").style.width = Math.min(100, total / 250 * 100) + "%";
   document.getElementById("deliveryMsg").textContent = total >= 250
     ? "مبروك! حصلت على التوصيل المجاني 🎉"

@@ -1,9 +1,9 @@
-# سُكّر — Cake Shop Website
+# دارفا — Darva — Cake Shop Website
 
 A cake shop website inspired by the layout of aani-dani.com.sa/ar — same kind of structure (offer bar, header, hero carousel, categories, best sellers, promo, new arrivals, chocolate tabs, featured tiles, about, FAQ, footer), but with an original brand, original wording, and different photos.
 
 ## Brand
-- Name: **سُكّر (Sukkar)** — Cake House
+- Name: **دارفا (Darva)** — Cake House
 - Language: Arabic, RTL
 - Palette: deep purple `#6b2d8f`, plum `#4a1e6e`, lilac `#b98acd`, pink `#e75480`, cream `#f5efe6`
 - Currency: Saudi Riyal (ر.س)
