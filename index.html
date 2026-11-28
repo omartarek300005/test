@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سُكّر | كيك وحلويات طازجة</title>
+<meta name="description" content="سُكّر — كيك وشوكولاتة وحلويات طازجة تُصنع بحب، مع توصيل سريع. اطلب كيكتك المفضلة الآن.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Announcement bar -->
+<div class="announce" id="announce">
+  <span>🚚 توصيل مجاني للطلبات فوق 250 ر.س — والتوصيل خلال 1-2 ساعة داخل المدينة</span>
+  <button class="announce-close" onclick="document.getElementById('announce').remove()" aria-label="إغلاق">✕</button>
+</div>
+
+<!-- Utility strip -->
+<div class="utility">
+  <div class="container utility-inner">
+    <div class="utility-links">
+      <a href="#about">من نحن</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#footer">سياسة الاستبدال</a>
+    </div>
+    <div class="utility-contact">
+      <span>📞 920001234</span>
+      <span>✉️ care@sukkar-cakes.example</span>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="#">سُكّر<span>.</span></a>
+    <nav class="nav" id="mainNav">
+      <a href="#" class="active">جديد</a>
+      <a href="#offers">عروض خاصة</a>
+      <a href="#bestsellers">كيك ▾</a>
+      <a href="#bestsellers">بوكسات التجمع</a>
+      <a href="#chocolate">شوكولاتة ▾</a>
+      <a href="#new">بايتس</a>
+      <a href="#featured">هدايا ▾</a>
+      <a href="#featured">مناسبات خاصة</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="بحث">🔍</button>
+      <button class="icon-btn" aria-label="حسابي">👤</button>
+      <button class="icon-btn cart-btn" id="cartOpen" aria-label="السلة">🛒 <span class="cart-count" id="cartCount">0</span></button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+  <div class="search-bar" id="searchBar" hidden>
+    <div class="container">
+      <input type="search" id="searchInput" placeholder="ابحث عن كيك، شوكولاتة، بايتس...">
+      <button onclick="doSearch()">بحث</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero carousel -->
+<section class="hero" id="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide slide-1 active">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-eyebrow">تشكيلة جديدة وصلت</p>
+          <h1>كيك يصنع<br>لحظاتك السعيدة</h1>
+          <p>كيك طازج كل يوم، بمكونات فاخرة ووصفات أصلية — اطلبها الآن وتوصل لبابك.</p>
+          <a class="btn btn-pink" href="#bestsellers">تسوق الآن</a>
+          <a class="btn btn-ghost" href="#about">تعرف علينا</a>
+        </div>
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="كيك شوكولاتة فاخر">
+        </div>
+      </div>
+    </div>
+    <div class="hero-slide slide-2">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-eyebrow">بوكسات التجمع</p>
+          <h1>أحلى من<br>أي مناسبة</h1>
+          <p>بوكسات متنوعة من البايتس والشوكولاتة والكيك المصغر — جاهزة للجمعات والأعياد.</p>
+          <a class="btn btn-white" href="#new">اكتشف البوكسات</a>
+        </div>
+        <div class="hero-img">
+          <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=80" alt="كيك احتفال">
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="hero-arrow prev" onclick="moveHero(-1)" aria-label="السابق">‹</button>
+  <button class="hero-arrow next" onclick="moveHero(1)" aria-label="التالي">›</button>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- Trust strip -->
+<section class="trust">
+  <div class="container trust-grid">
+    <div>🚚 <strong>توصيل سريع</strong><span>خلال 1-2 ساعة</span></div>
+    <div>🎂 <strong>طازج يومياً</strong><span>يُصنع كل صباح</span></div>
+    <div>💳 <strong>دفع آمن</strong><span>مدى، فيزا، Apple Pay</span></div>
+    <div>🎁 <strong>تغليف هدايا</strong><span>مجاني للمناسبات</span></div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>تسوق حسب الفئة</h2>
+      <p>كل ما تحتاجه لمناسبتك في مكان واحد</p>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-card" href="#bestsellers" style="background-image:url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80')"><span>كيك</span></a>
+      <a class="cat-card" href="#chocolate" style="background-image:url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80')"><span>شوكولاتة</span></a>
+      <a class="cat-card" href="#new" style="background-image:url('https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80')"><span>بايتس</span></a>
+      <a class="cat-card" href="#new" style="background-image:url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80')"><span>كيك الفواكه</span></a>
+      <a class="cat-card" href="#featured" style="background-image:url('https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80')"><span>مناسبات</span></a>
+      <a class="cat-card" href="#featured" style="background-image:url('https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=800&q=80')"><span>هدايا</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Best sellers -->
+<section class="section section-alt" id="bestsellers">
+  <div class="container">
+    <div class="section-head row">
+      <div>
+        <h2>الأكثر مبيعاً</h2>
+        <p>اختيارات عملائنا المفضلة هذا الأسبوع</p>
+      </div>
+      <div class="carousel-btns">
+        <button onclick="scrollRow('bestRow', 1)" aria-label="السابق">‹</button>
+        <button onclick="scrollRow('bestRow', -1)" aria-label="التالي">›</button>
+      </div>
+    </div>
+    <div class="product-row" id="bestRow"></div>
+  </div>
+</section>
+
+<!-- Wide promo -->
+<section class="promo" id="offers">
+  <div class="container promo-inner">
+    <div>
+      <p class="promo-eyebrow">عرض لفترة محدودة</p>
+      <h2>خصم 20% على كيك المناسبات</h2>
+      <p>استخدم كود <strong class="promo-code">SUKKAR20</strong> عند الدفع — صالح حتى نهاية الأسبوع.</p>
+      <a class="btn btn-white" href="#bestsellers">اطلب الآن</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=800&q=80" alt="كيك مناسبة">
+  </div>
+</section>
+
+<!-- New arrivals -->
+<section class="section" id="new">
+  <div class="container">
+    <div class="section-head">
+      <h2>وصل حديثاً</h2>
+      <p>نكهات جديدة جربها قبل ما تخلص</p>
+    </div>
+    <div class="product-grid" id="newGrid"></div>
+  </div>
+</section>
+
+<!-- Chocolate tabs -->
+<section class="section section-alt" id="chocolate">
+  <div class="container">
+    <div class="section-head">
+      <h2>قسم الشوكولاتة</h2>
+      <p>اختر نوعك المفضل</p>
+    </div>
+    <div class="tabs" id="chocTabs">
+      <button class="tab active" data-tab="light">شوكولاتة خفيفة</button>
+      <button class="tab" data-tab="bars">ألواح شوكولاتة</button>
+      <button class="tab" data-tab="boxes">بوكسات خاصة</button>
+    </div>
+    <div class="product-grid" id="chocGrid"></div>
+  </div>
+</section>
+
+<!-- Featured tiles -->
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <h2>مختارات مميزة</h2>
+      <p>نكهات تستحق التجربة</p>
+    </div>
+    <div class="featured-grid">
+      <a class="featured-tile" href="#bestsellers" style="background-image:url('https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80')">
+        <span>كيك الفواكه</span><em>تصفح المنتج ←</em>
+      </a>
+      <a class="featured-tile" href="#bestsellers" style="background-image:url('https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=800&q=80')">
+        <span>كيك التمر</span><em>تصفح المنتج ←</em>
+      </a>
+      <a class="featured-tile" href="#bestsellers" style="background-image:url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80')">
+        <span>كيك الجالاكسي</span><em>تصفح المنتج ←</em>
+      </a>
+      <a class="featured-tile" href="#chocolate" style="background-image:url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80')">
+        <span>شوكولاتة فاخرة</span><em>تصفح المنتج ←</em>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="container about-inner">
+    <div class="about-text">
+      <p class="eyebrow">من نحن</p>
+      <h2>صُنع بحب،<br>ليوصل السعادة</h2>
+      <p>بدأت «سُكّر» من فكرة بسيطة: أن الكيك الطازج المصنوع بعناية يقدر يحوّل أي يوم عادي إلى مناسبة. نستخدم مكونات فاخرة، ونخبز كل يوم بكميات محدودة عشان الجودة تبقى ثابتة.</p>
+      <p>هدفنا أن كل قطعة كيك توصل لبيتك وهي لسه طازجة، وتشاركك فرحتك مع اللي تحبهم.</p>
+      <a class="btn btn-purple" href="#faq">اعرف أكثر</a>
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=900&q=80" alt="داخل محل سُكّر">
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container faq-wrap">
+    <h2>الأسئلة الشائعة</h2>
+    <div class="faq-item">
+      <button class="faq-q">هل التوصيل يشمل كل المدن؟ <span>+</span></button>
+      <div class="faq-a">نعم، نوصل لمعظم المدن، والتوصيل داخل المدينة عادة خلال 1-2 ساعة، مع تتبع للطلب.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">كم يستغرق توصيل الطلب؟ <span>+</span></button>
+      <div class="faq-a">الطلبات الجاهزة توصل خلال 1-2 ساعة، أما الكيك المخصص للمناسبات فيحتاج حجز قبل 48 ساعة.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">هل يمكنني إرجاع أو استبدال المنتج؟ <span>+</span></button>
+      <div class="faq-a">إذا وصل المنتج بحالة غير جيدة، تواصل معنا خلال 24 ساعة وسنستبدله أو نسترجع المبلغ.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">هل توفرون كيك بدون سكر أو بدون جلوتين؟ <span>+</span></button>
+      <div class="faq-a">نعم، لدينا خيارات بدون سكر وبدون جلوتين — اخترها من صفحة المنتج أو اسألنا على واتساب.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" id="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="logo logo-light" href="#">سُكّر<span>.</span></a>
+      <p>كيك وشوكولاتة وحلويات طازجة، تُصنع بحب وتوصل بسرعة — عشان كل مناسبة تبقى أحلى.</p>
+      <div class="socials">
+        <a href="#" aria-label="انستغرام">📷</a>
+        <a href="#" aria-label="تيك توك">🎵</a>
+        <a href="#" aria-label="يوتيوب">▶️</a>
+        <a href="#" aria-label="فيسبوك">f</a>
+      </div>
+    </div>
+    <div>
+      <h3>روابط مهمة</h3>
+      <a href="#about">من نحن</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#footer">سياسة الخصوصية</a>
+      <a href="#footer">سياسة الاستبدال</a>
+    </div>
+    <div>
+      <h3>تواصل معنا</h3>
+      <p>📞 920001234</p>
+      <p>✉️ care@sukkar-cakes.example</p>
+      <p>🕙 يومياً: 9 صباحاً - 11 مساءً</p>
+    </div>
+    <div>
+      <h3>ادفع بأمان</h3>
+      <p>مدى • فيزا • ماستركارد<br>Apple Pay • stc pay<br>تقسيط متاح</p>
+      <p class="small">التوصيل المجاني للطلبات فوق 250 ر.س</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© 2026 سُكّر — جميع الحقوق محفوظة</div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a class="whatsapp" href="#" aria-label="واتساب">💬</a>
+
+<!-- Cart drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="سلة التسوق">
+  <div class="cart-head">
+    <h3>سلة التسوق</h3>
+    <button onclick="closeCart()" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="delivery-progress">
+    <p id="deliveryMsg">أضف منتجات بقيمة 250 ر.س للتوصيل المجاني</p>
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="empty-cart">سلتك فارغة — اختر كيكتك المفضلة وابدأ.</p>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>المجموع</span><strong id="cartTotal">0 ر.س</strong></div>
+    <button class="btn btn-purple btn-full" onclick="checkout()">إتمام الطلب</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
