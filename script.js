@@ -167,3 +167,13 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
   });
 });
+
+// Loyalty points calculator — لحظات دارفا (1 ر.س = 1 نقطة، كل 100 نقطة = 5 ر.س)
+function updateLoyalty() {
+  const amount = Number(document.getElementById("loyaltyRange").value);
+  const redeemable = Math.floor(amount / 100) * 100;
+  document.getElementById("loyaltyAmount").textContent = amount + " ر.س";
+  document.getElementById("loyaltyPoints").textContent = amount;
+  document.getElementById("loyaltyDiscount").textContent = (redeemable / 100 * 5) + " ر.س";
+  document.getElementById("loyaltyLeft").textContent = amount - redeemable;
+}

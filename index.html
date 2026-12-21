@@ -46,6 +46,7 @@
       <a href="#new">بايتس</a>
       <a href="#featured">هدايا ▾</a>
       <a href="#featured">مناسبات خاصة</a>
+      <a href="#loyalty">نقاط الولاء</a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn" id="searchBtn" aria-label="بحث">🔍</button>
@@ -223,6 +224,81 @@
   </div>
 </section>
 
+<!-- Loyalty points -->
+<section class="loyalty" id="loyalty">
+  <div class="container">
+    <div class="loyalty-head">
+      <p class="loyalty-eyebrow">لحظات دارفا ✨</p>
+      <h2>كل ريال تشتري به… يرجع لك نقاط</h2>
+      <p>كل 100 نقطة تساوي 5 ريال خصم على طلبك الجاي. سجّل برقم جوالك وخذ 100 نقطة هدية من أول لحظة — لأن أجمل اللحظات تستاهل ترجع لك.</p>
+    </div>
+
+    <div class="loyalty-steps">
+      <div class="loyalty-step">
+        <span class="loyalty-num">1</span>
+        <h3>سجّل برقم جوالك</h3>
+        <p>بدون بطاقة ورقية، و100 نقطة ترحيب تنضاف لحسابك على طول.</p>
+      </div>
+      <div class="loyalty-step">
+        <span class="loyalty-num">2</span>
+        <h3>اشترِ واجمع</h3>
+        <p>كل 1 ريال = نقطة واحدة، و200 نقطة هدية في شهر عيد ميلادك.</p>
+      </div>
+      <div class="loyalty-step">
+        <span class="loyalty-num">3</span>
+        <h3>استبدل ووفّر</h3>
+        <p>كل 100 نقطة = 5 ريال خصم، لين 25% من قيمة طلبك.</p>
+      </div>
+    </div>
+
+    <div class="loyalty-grid">
+      <div class="loyalty-tiers">
+        <div class="tier-card">
+          <h3>لحظة</h3>
+          <p class="tier-cond">من أول تسجيل</p>
+          <ul>
+            <li>كسب النقاط 1×</li>
+            <li>100 نقطة ترحيب</li>
+            <li>200 نقطة في عيد ميلادك</li>
+          </ul>
+        </div>
+        <div class="tier-card tier-featured">
+          <span class="tier-badge">الأكثر حباً</span>
+          <h3>موف</h3>
+          <p class="tier-cond">بعد شراء بـ 500 ر.س في السنة</p>
+          <ul>
+            <li>كسب النقاط 1.25×</li>
+            <li>تجربة النكهات الجديدة قبل إطلاقها</li>
+            <li>بطاقة إهداء مجانية مع طلبك</li>
+          </ul>
+        </div>
+        <div class="tier-card">
+          <h3>ذهبي</h3>
+          <p class="tier-cond">بعد شراء بـ 1,500 ر.س في السنة</p>
+          <ul>
+            <li>كسب النقاط 1.5×</li>
+            <li>توصيل مجاني مرة شهرياً داخل الرياض</li>
+            <li>أولوية في الطلبات الخاصة والتذوق الموسمي</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="loyalty-calc">
+        <h3>احسب نقاطك</h3>
+        <label for="loyaltyRange">قيمة طلبك: <strong id="loyaltyAmount">149 ر.س</strong></label>
+        <input type="range" id="loyaltyRange" min="50" max="600" step="1" value="149" oninput="updateLoyalty()">
+        <div class="calc-result">
+          <div><strong id="loyaltyPoints">149</strong><span>نقطة تكسبها</span></div>
+          <div><strong id="loyaltyDiscount">5 ر.س</strong><span>خصم تقدر تستخدمه</span></div>
+          <div><strong id="loyaltyLeft">49</strong><span>نقطة تبقى معك</span></div>
+        </div>
+        <button class="btn btn-pink btn-full" onclick="showToast('التسجيل في لحظات دارفا يفتح مع الافتتاح — قريباً ✨')">سجّل وخذ 100 نقطة هدية</button>
+        <p class="loyalty-terms">الحد الأدنى للاستبدال 100 نقطة وبمضاعفاتها، وأقصى خصم 25% من قيمة الطلب. النقاط صالحة 12 شهراً ولا تُجمع مع أكواد الخصم.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="section" id="faq">
   <div class="container faq-wrap">
@@ -262,6 +338,7 @@
     <div>
       <h3>روابط مهمة</h3>
       <a href="#about">من نحن</a>
+      <a href="#loyalty">نقاط الولاء</a>
       <a href="#faq">الأسئلة الشائعة</a>
       <a href="#footer">سياسة الخصوصية</a>
       <a href="#footer">سياسة الاستبدال</a>
