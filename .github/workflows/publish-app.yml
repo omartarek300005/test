@@ -1,0 +1,29 @@
+name: Publish Darva App
+on:
+  push:
+    branches: [main]
+    paths: ['app-src/**']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Build web
+        working-directory: app-src
+        run: |
+          flutter pub get
+          flutter build web --release --base-href /test/app/
+      - name: Publish to app folder
+        run: |
+          rm -rf app
+          cp -r app-src/build/web app
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add app
+          git commit -m "Auto publish Darva app [skip ci]" || echo "no changes"
+          git push
