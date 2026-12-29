@@ -32,6 +32,7 @@ const categories = <String, String>{
   'classic': 'كيك كلاسيك',
   'occasion': 'كيك مناسبات',
   'boxes': 'بوكسات كيك',
+  'slise': 'قطع كيك'
 };
 
 final products = <Product>[
