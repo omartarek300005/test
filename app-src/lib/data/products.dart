@@ -39,7 +39,7 @@ final products = <Product>[
   Product(id: 1, name: 'كيك الشوكولاتة البلجيكية', desc: 'طبقات شوكولاتة داكنة مع غاناش حريري.', price: 0, badge: 'الأكثر مبيعاً', category: 'classic', img: _img('1578985545062-69928b1d9587')),
   Product(id: 2, name: 'كيك الفراولة الطازجة', desc: 'كريمة فانيليا وفراولة طازجة كل صباح.', price: 0, badge: 'جديد', category: 'classic', img: _img('1565958011703-44f9829ba187')),
   Product(id: 3, name: 'كيك الاحتفال', desc: 'مثالي لأعياد الميلاد — مع شموع وتغليف هدية.', price: 0, category: 'occasion', img: _img('1464349095431-e9a21285b5f3')),
-  Product(id: 4, name: 'كوكيز', desc: 'فستق حلبي وكريمة خفيفة بطعم فاخر.', price: 0, badge: 'مميز', category: 'classic', img: _img('1558961363-fa8fdf82db35')),
+  Product(id: 4, name: 'كوكيز', desc: 'فستق حلبي وكريمة خفيفة بطعم فاخر.', price: 0, badge: 'مميز', category: 'slise', img: _img('1558961363-fa8fdf82db35')),
   Product(id: 5, name: 'كيك العسل', desc: 'طبقات عسل ذهبي مع كريمة لينة.', price: 0, category: 'classic', img: _img('1488477181946-6428a0291777')),
   Product(id: 6, name: 'كيك الليمون', desc: 'منعش وخفيف مع طبقة ليمون لامعة.', price: 0, category: 'classic', img: _img('1606890737304-57a1ca8a5b62')),
   Product(id: 7, name: 'بوكس كيك مصغر مشكل', desc: 'قطع كيك مصغر مشكلة.', price: 0, badge: 'جديد', category: 'boxes', img: _img('1535141192574-5d4897c12636')),
