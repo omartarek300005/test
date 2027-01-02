@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darva Main Dashboard</title>
+<style>
+:root{--mauve:#946C73;--deep:#6A4C4B;--pink:#D7B2AE;--beige:#E8DACF;--off:#F5EEE8;--gold:#BB9C65}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial;background:var(--off);color:var(--deep)}
+header{background:linear-gradient(135deg,var(--deep),var(--mauve));color:var(--off);padding:28px 24px}
+header h1{margin:0;font-size:30px}header p{opacity:.92}
+main{padding:24px;display:grid;gap:18px;max-width:1100px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--beige);border-radius:18px;padding:20px}
+.num{font-size:38px;font-weight:800;color:var(--mauve)}
+a.btn{display:inline-block;background:var(--mauve);color:#fff;text-decoration:none;padding:13px 20px;border-radius:12px;font-weight:700;margin:6px 0 6px 8px}
+a.gold{background:var(--gold)}a.ghost{background:var(--beige);color:var(--deep)}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid var(--beige);text-align:right}
+.note{background:#fff8ec;border:1px solid var(--gold);border-radius:14px;padding:16px}
+</style></head>
+<body>
+<header><h1>Darva Main Dashboard</h1><p>لوحة عمر الرئيسية لإدارة أبلكيشن دارفا</p></header>
+<main>
+<section class="grid">
+<div class="card"><div class="num" id="products">…</div><div>منتج</div></div>
+<div class="card"><div class="num" id="cats">…</div><div>قسم</div></div>
+<div class="card"><div class="num" id="priced">…</div><div>منتج بسعر حقيقي</div></div>
+<div class="card"><div class="num" id="badges">…</div><div>منتج مميز / جديد</div></div>
+</section>
+<section class="card"><h2>التحكم</h2>
+<a class="btn gold" href="../admin/">تعديل المنتجات والأقسام والأسعار</a>
+<a class="btn" href="../app/" target="_blank">فتح الأبلكيشن</a>
+<a class="btn ghost" href="https://github.com/omartarek300005/test" target="_blank">GitHub</a>
+</section>
+<section class="card"><h2>الأقسام</h2><table><thead><tr><th>القسم</th><th>عدد المنتجات</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section class="note"><b>الدخول لك انت بس:</b> أي حد يقدر يشوف صفحة اللوحة، لكن محدش يقدر ينشر أي تعديل غير بمفتاح GitHub بتاعك المحفوظ في متصفحك. من غير المفتاح زرار النشر مش هيشتغل.</section>
+</main>
+<script>
+fetch('../app-data/products.json?v='+Date.now()).then(r=>r.json()).then(d=>{
+ const cats=Object.entries(d.categories).filter(([k])=>k!=='all');
+ products.textContent=d.products.length; catsEl=cats.length;
+ document.getElementById('cats').textContent=cats.length;
+ priced.textContent=d.products.filter(p=>p.price>0).length;
+ badges.textContent=d.products.filter(p=>p.badge).length;
+ rows.innerHTML=cats.map(([k,v])=>`<tr><td>${v}</td><td>${d.products.filter(p=>p.category===k).length}</td></tr>`).join('');
+});
+</script></body></html>
