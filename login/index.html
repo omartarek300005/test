@@ -18,10 +18,10 @@ sb.auth.getSession().then(({data})=>{if(data.session)location.href='../dashboard
 $('send').onclick=async()=>{const email=$('email').value.trim();
  if(email!=='omartarek300005@gmail.com'){$('msg').textContent='الإيميل ده مش مصرح له بالدخول.';return;}
  $('msg').textContent='بنبعت الكود…';
- const {error}=await sb.auth.signInWithOtp({email});
+ const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:'https://omartarek300005.github.io/test/login/'}});
  if(error){$('msg').textContent='ما اتبعتش: '+error.message;return;}
  $('emailBox').style.display='none';$('codeBox').style.display='block';
- $('msg').textContent='الكود اتبعت على إيميلك، دخّله هنا.';};
+ $('msg').textContent='اتبعت على إيميلك لينك دخول، دوس عليه وهتدخل على طول. ولو ظهر كود في الإيميل دخّله هنا.';};
 $('verify').onclick=async()=>{const {error}=await sb.auth.verifyOtp({email:$('email').value.trim(),token:$('code').value.trim(),type:'email'});
  if(error){$('msg').textContent='الكود غلط أو انتهى: '+error.message;return;}
  location.href='../dashboard/';};
