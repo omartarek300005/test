@@ -77,9 +77,10 @@ function card(p){
     <details><summary>تعديل الوصف والصورة والشارة</summary>
     <label>الوصف</label><textarea data-f="desc" rows="2">${esc(p.desc)}</textarea>
     <label>شارة</label><input data-f="badge" value="${esc(p.badge)}" placeholder="جديد / مميز">
-    <label>رابط الصورة</label><input data-f="img" value="${esc(p.img)}">
+    <label>صورة المنتج</label><input type="file" accept="image/*" data-upload><label>أو رابط الصورة</label><input data-f="img" value="${esc(p.img)}">
     <div class="row" style="margin-top:12px"><button class="ghost" data-act="dup">نسخ</button><button class="danger" data-act="del">حذف</button></div>
     </details></div>`;
+  el.querySelector('[data-upload]').onchange=async e=>{const f=e.target.files[0];if(!f)return;msg('بنرفع الصورة…');const path=Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9.]/g,'_');const {error}=await sb.storage.from('product-images').upload(path,f,{upsert:true});if(error){msg('رفع الصورة ما تمش: '+error.message);return;}const {data:pub}=sb.storage.from('product-images').getPublicUrl(path);p.img=pub.publicUrl;el.querySelector('img').src=p.img;el.querySelector('[data-f=img]').value=p.img;msg('الصورة اترفعت ✅ دوس نشر التعديلات عشان تظهر في الأبلكيشن.');};
   el.querySelector('.handle').ondragstart=e=>e.dataTransfer.setData('text/plain',p.id);
   el.querySelectorAll('[data-f]').forEach(inp=>inp.oninput=()=>{
     p[inp.dataset.f]=inp.dataset.f==='price'?+inp.value||0:inp.value;
