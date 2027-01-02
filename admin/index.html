@@ -21,7 +21,7 @@ input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--beig
 .col.over{border-color:var(--gold);background:#fdf8ef}
 .col h2{margin:4px 4px 14px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
 .card{background:#fff;border:1px solid #fff;border-radius:16px;padding:12px 16px;margin-bottom:10px;cursor:grab;box-shadow:0 8px 22px rgba(74,52,51,.08);display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start}
-.card:active{cursor:grabbing}.card img{width:92px;height:92px;object-fit:cover;border-radius:13px;background:var(--beige)} .card .fields{display:grid;grid-template-columns:2fr 1fr;gap:8px 14px} .card .wide{grid-column:1/-1} details{grid-column:1/-1} summary{cursor:pointer;font-weight:800;color:var(--mauve);padding:6px 0}
+.handle{cursor:grab;text-align:center;font-weight:800;color:var(--mauve);padding:6px 0;user-select:none}.handle:active{cursor:grabbing} input,textarea{cursor:text;user-select:text}.card img{width:92px;height:92px;object-fit:cover;border-radius:13px;background:var(--beige)} .card .fields{display:grid;grid-template-columns:2fr 1fr;gap:8px 14px} .card .wide{grid-column:1/-1} details{grid-column:1/-1} summary{cursor:pointer;font-weight:800;color:var(--mauve);padding:6px 0}
 .card label{font-size:13px;font-weight:800;display:block;margin:11px 0 5px;color:var(--mauve)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.small{font-size:13px;opacity:.85}
 </style>
@@ -69,9 +69,8 @@ function render(){
   });
 }
 function card(p){
-  const el=document.createElement('article'); el.className='card'; el.draggable=true;
-  el.ondragstart=e=>e.dataTransfer.setData('text/plain',p.id);
-  el.innerHTML=`<img src="${esc(p.img)}" alt="">
+  const el=document.createElement('article'); el.className='card'; el.draggable=false;
+  el.innerHTML=`<div><img src="${esc(p.img)}" alt=""><div class="handle" draggable="true" title="اسحب من هنا لنقل المنتج لقسم تاني">⠿ اسحب</div></div>
     <div class="fields">
     <div><label>اسم المنتج</label><input data-f="name" value="${esc(p.name)}"></div>
     <div><label>السعر (ر.س)</label><input data-f="price" type="number" min="0" value="${p.price}"></div>
@@ -81,6 +80,7 @@ function card(p){
     <label>رابط الصورة</label><input data-f="img" value="${esc(p.img)}">
     <div class="row" style="margin-top:12px"><button class="ghost" data-act="dup">نسخ</button><button class="danger" data-act="del">حذف</button></div>
     </details></div>`;
+  el.querySelector('.handle').ondragstart=e=>e.dataTransfer.setData('text/plain',p.id);
   el.querySelectorAll('[data-f]').forEach(inp=>inp.oninput=()=>{
     p[inp.dataset.f]=inp.dataset.f==='price'?+inp.value||0:inp.value;
     if(inp.dataset.f==='img') el.querySelector('img').src=inp.value;
