@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم دارفا</title>
+<style>
+:root{--mauve:#946C73;--deep:#6A4C4B;--pink:#D7B2AE;--beige:#E8DACF;--off:#F5EEE8;--gold:#BB9C65}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial;background:var(--off);color:var(--deep)}
+header{background:var(--mauve);color:var(--off);padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--beige);align-items:center}
+button{background:var(--mauve);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer}
+button.gold{background:var(--gold)}button.ghost{background:var(--beige);color:var(--deep)}button.danger{background:#b3261e}
+input,textarea,select{width:100%;padding:8px;border:1px solid var(--pink);border-radius:8px;font:inherit;background:#fff}
+.bar input{width:320px;max-width:90vw}
+#msg{padding:0 20px;font-weight:600}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:20px;align-items:start}
+.col{background:#fff;border:2px dashed var(--pink);border-radius:16px;padding:12px;min-height:160px}
+.col.over{border-color:var(--gold);background:#fdf8ef}
+.col h2{margin:4px 4px 12px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--off);border:1px solid var(--beige);border-radius:14px;padding:12px;margin-bottom:12px;cursor:grab}
+.card:active{cursor:grabbing}.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:var(--beige)}
+.card label{font-size:13px;font-weight:700;display:block;margin:10px 0 4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.small{font-size:13px;opacity:.85}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>لوحة تحكم دارفا</h1><p>اسحب المنتج بين الأقسام، عدّل الاسم والسعر والصورة، وبعدين دوس «نشر التعديلات».</p></div>
+  <button class="gold" id="publish">نشر التعديلات</button>
+</header>
+<div class="bar">
+  <input id="token" type="password" placeholder="الصق مفتاح GitHub هنا (مرة واحدة)">
+  <button class="ghost" id="saveToken">حفظ المفتاح على جهازي</button>
+  <button id="addProduct">+ منتج جديد</button>
+  <button id="addCategory">+ قسم جديد</button>
+  <span class="small">المفتاح بيتحفظ في متصفحك بس، ومش بيتبعت لأي مكان غير GitHub.</span>
+</div>
+<p id="msg">بنحمّل المنتجات…</p>
+<main class="board" id="board"></main>
+<script>
+const OWNER='omartarek300005', REPO='test', PATH='app-data/products.json';
+let data={categories:{},products:[]};
+const $=id=>document.getElementById(id);
+$('token').value=localStorage.getItem('darva_github_token')||'';
+$('saveToken').onclick=()=>{localStorage.setItem('darva_github_token',$('token').value.trim());msg('اتحفظ المفتاح على جهازك ✅');};
+function msg(t){$('msg').textContent=t;}
+async function load(){
+  const r=await fetch('../app-data/products.json?v='+Date.now());
+  data=await r.json(); render(); msg('جاهز. عدّل واسحب، وبعدين انشر.');
+}
+function esc(s){return String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');}
+function render(){
+  const board=$('board'); board.innerHTML='';
+  for(const [key,label] of Object.entries(data.categories)){
+    if(key==='all') continue;
+    const col=document.createElement('section'); col.className='col'; col.dataset.cat=key;
+    col.innerHTML=`<h2><span>${esc(label)}</span><button class="ghost" data-rename="${key}">تسمية</button></h2>`;
+    col.ondragover=e=>{e.preventDefault();col.classList.add('over');};
+    col.ondragleave=()=>col.classList.remove('over');
+    col.ondrop=e=>{e.preventDefault();col.classList.remove('over');
+      const id=+e.dataTransfer.getData('text/plain');
+      const p=data.products.find(x=>x.id===id); if(p){p.category=key;render();msg('اتنقل «'+p.name+'» لقسم «'+label+'». دوس نشر عشان يظهر في الأبلكيشن.');}};
+    data.products.filter(p=>p.category===key).forEach(p=>col.appendChild(card(p)));
+    board.appendChild(col);
+  }
+  document.querySelectorAll('[data-rename]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.rename, v=prompt('اسم القسم الجديد:',data.categories[k]);
+    if(v){data.categories[k]=v;render();}
+  });
+}
+function card(p){
+  const el=document.createElement('article'); el.className='card'; el.draggable=true;
+  el.ondragstart=e=>e.dataTransfer.setData('text/plain',p.id);
+  el.innerHTML=`<img src="${esc(p.img)}" alt="">
+    <label>الاسم</label><input data-f="name" value="${esc(p.name)}">
+    <label>الوصف</label><textarea data-f="desc" rows="2">${esc(p.desc)}</textarea>
+    <div class="row"><div><label>السعر (ر.س)</label><input data-f="price" type="number" min="0" value="${p.price}"></div>
+    <div><label>شارة</label><input data-f="badge" value="${esc(p.badge)}" placeholder="جديد / مميز"></div></div>
+    <label>رابط الصورة</label><input data-f="img" value="${esc(p.img)}">
+    <div class="row" style="margin-top:12px"><button class="ghost" data-act="dup">نسخ</button><button class="danger" data-act="del">حذف</button></div>`;
+  el.querySelectorAll('[data-f]').forEach(inp=>inp.oninput=()=>{
+    p[inp.dataset.f]=inp.dataset.f==='price'?+inp.value||0:inp.value;
+    if(inp.dataset.f==='img') el.querySelector('img').src=inp.value;
+  });
+  el.querySelector('[data-act=del]').onclick=()=>{if(confirm('تحذف «'+p.name+'»؟')){data.products=data.products.filter(x=>x.id!==p.id);render();}};
+  el.querySelector('[data-act=dup]').onclick=()=>{const c={...p,id:Math.max(0,...data.products.map(x=>x.id))+1,name:p.name+' (نسخة)'};data.products.push(c);render();};
+  return el;
+}
+$('addProduct').onclick=()=>{
+  const cats=Object.keys(data.categories).filter(k=>k!=='all');
+  data.products.unshift({id:Math.max(0,...data.products.map(x=>x.id))+1,name:'منتج جديد',desc:'',price:0,badge:'جديد',category:cats[0],img:''});
+  render(); window.scrollTo({top:0,behavior:'smooth'});
+};
+$('addCategory').onclick=()=>{
+  const label=prompt('اسم القسم الجديد:'); if(!label) return;
+  const key='cat'+Date.now().toString(36); data.categories[key]=label; render();
+};
+$('publish').onclick=async()=>{
+  const token=$('token').value.trim();
+  if(!token){msg('الصق مفتاح GitHub الأول فوق، وبعدين انشر.');return;}
+  localStorage.setItem('darva_github_token',token);
+  msg('بننشر…');
+  try{
+    const api=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
+    const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+    const cur=await (await fetch(api,{headers})).json();
+    const content=btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))));
+    const r=await fetch(api,{method:'PUT',headers,body:JSON.stringify({message:'Update Darva products from admin panel',content,sha:cur.sha,branch:'main'})});
+    if(!r.ok) throw new Error((await r.json()).message||r.status);
+    msg('اتنشر ✅ حدّث الأبلكيشن وهتلاقي التعديل ظاهر.');
+  }catch(e){msg('النشر ما تمش: '+e.message+' — اتأكد إن المفتاح صلاحيته Contents: Read and write على مستودع test.');}
+};
+load().catch(e=>msg('ما قدرناش نحمّل المنتجات: '+e.message));
+</script>
+</body>
+</html>

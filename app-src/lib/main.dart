@@ -5,7 +5,11 @@ import 'package:flutter/material.dart';
 import 'data/products.dart';
 import 'theme.dart';
 
-void main() => runApp(const DarvaApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await loadRemoteProducts();
+  runApp(const DarvaApp());
+}
 
 // ---------------------------------------------------------------------------
 // Cart model

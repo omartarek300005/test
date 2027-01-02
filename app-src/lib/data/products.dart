@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
 // Darva products — same list as the website.
 // Prices are still placeholders (000 ر.س) until the real prices are set.
 // To set a real price later, just change `price: 0` to the real number.
@@ -27,7 +30,7 @@ class Product {
 String _img(String id) =>
     'https://images.unsplash.com/photo-$id?auto=format&fit=crop&w=800&q=80';
 
-const categories = <String, String>{
+var categories = <String, String>{
   'all': 'الكل',
   'classic': 'كيك كلاسيك',
   'occasion': 'كيك مناسبات',
@@ -35,7 +38,7 @@ const categories = <String, String>{
   'slise': 'قطع كيك',
 };
 
-final products = <Product>[
+var products = <Product>[
   Product(id: 1, name: 'كيك الشوكولاتة البلجيكية', desc: 'طبقات شوكولاتة داكنة مع غاناش حريري.', price: 0, badge: 'الأكثر مبيعاً', category: 'classic', img: _img('1578985545062-69928b1d9587')),
   Product(id: 2, name: 'كيك الفراولة الطازجة', desc: 'كريمة فانيليا وفراولة طازجة كل صباح.', price: 0, badge: 'جديد', category: 'classic', img: _img('1565958011703-44f9829ba187')),
   Product(id: 3, name: 'كيك الاحتفال', desc: 'مثالي لأعياد الميلاد — مع شموع وتغليف هدية.', price: 0, category: 'occasion', img: _img('1464349095431-e9a21285b5f3')),
@@ -58,3 +61,34 @@ const sizes = <String, String>{
   'وسط': 'يكفي ٨–١٠ أشخاص',
   'كبير': 'يكفي ١٢–١٦ شخص',
 };
+
+
+/// Loads live product data edited from the Darva admin panel.
+/// Falls back silently to the bundled list if offline.
+Future<void> loadRemoteProducts() async {
+  try {
+    final uri = Uri.parse(
+        'https://omartarek300005.github.io/test/app-data/products.json?v=${DateTime.now().millisecondsSinceEpoch}');
+    final res = await http.get(uri).timeout(const Duration(seconds: 6));
+    if (res.statusCode != 200) return;
+    final data = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+    final cats = data['categories'] as Map<String, dynamic>?;
+    final items = data['products'] as List<dynamic>?;
+    if (cats == null || items == null || items.isEmpty) return;
+    categories = cats.map((k, v) => MapEntry(k, v.toString()));
+    products = items.map((e) {
+      final m = e as Map<String, dynamic>;
+      return Product(
+        id: (m['id'] as num).toInt(),
+        name: m['name'].toString(),
+        desc: m['desc'].toString(),
+        price: (m['price'] as num?)?.toInt() ?? 0,
+        badge: (m['badge'] as String?)?.isEmpty ?? true ? null : m['badge'].toString(),
+        category: m['category'].toString(),
+        img: m['img'].toString(),
+      );
+    }).toList();
+  } catch (_) {
+    // Keep bundled data.
+  }
+}
