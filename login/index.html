@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دخول دارفا</title>
+<style>body{margin:0;font-family:system-ui,Tahoma;background:#F5EEE8;color:#6A4C4B;display:grid;place-items:center;min-height:100vh}
+.card{background:#fff;border:1px solid #E8DACF;border-radius:20px;padding:32px;width:min(420px,92vw);text-align:center}
+h1{color:#946C73}input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #D7B2AE;border-radius:10px;font:inherit;margin:8px 0;text-align:center}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#946C73;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#codeBox{display:none}#msg{font-weight:600}</style></head>
+<body><main class="card"><h1>Darva</h1><p>دخول لوحة تحكم دارفا</p>
+<div id="emailBox"><input id="email" type="email" placeholder="الإيميل"><button id="send">ابعت كود التأكيد</button></div>
+<div id="codeBox"><input id="code" inputmode="numeric" placeholder="كود التأكيد"><button id="verify">دخول</button></div>
+<p id="msg"></p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient('https://osnukyeghckczebwyvmq.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zbnVreWVnaGNrY3plYnd5dm1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg4ODYxMjAsImV4cCI6MjExNDQ2MjEyMH0.dPgPFzOTgk36NC19yCirToynE4RE9XII_RAJJKsAEYg');
+const $=id=>document.getElementById(id);
+sb.auth.getSession().then(({data})=>{if(data.session)location.href='../dashboard/';});
+$('send').onclick=async()=>{const email=$('email').value.trim();
+ if(email!=='omartarek300005@gmail.com'){$('msg').textContent='الإيميل ده مش مصرح له بالدخول.';return;}
+ $('msg').textContent='بنبعت الكود…';
+ const {error}=await sb.auth.signInWithOtp({email});
+ if(error){$('msg').textContent='ما اتبعتش: '+error.message;return;}
+ $('emailBox').style.display='none';$('codeBox').style.display='block';
+ $('msg').textContent='الكود اتبعت على إيميلك، دخّله هنا.';};
+$('verify').onclick=async()=>{const {error}=await sb.auth.verifyOtp({email:$('email').value.trim(),token:$('code').value.trim(),type:'email'});
+ if(error){$('msg').textContent='الكود غلط أو انتهى: '+error.message;return;}
+ location.href='../dashboard/';};
+</script></body></html>

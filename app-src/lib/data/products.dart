@@ -68,10 +68,16 @@ const sizes = <String, String>{
 Future<void> loadRemoteProducts() async {
   try {
     final uri = Uri.parse(
-        'https://omartarek300005.github.io/test/app-data/products.json?v=${DateTime.now().millisecondsSinceEpoch}');
-    final res = await http.get(uri).timeout(const Duration(seconds: 6));
+        'https://osnukyeghckczebwyvmq.supabase.co/rest/v1/app_data?id=eq.products&select=data');
+    final res = await http.get(uri, headers: {
+      'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zbnVreWVnaGNrY3plYnd5dm1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg4ODYxMjAsImV4cCI6MjExNDQ2MjEyMH0.dPgPFzOTgk36NC19yCirToynE4RE9XII_RAJJKsAEYg',
+      'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zbnVreWVnaGNrY3plYnd5dm1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg4ODYxMjAsImV4cCI6MjExNDQ2MjEyMH0.dPgPFzOTgk36NC19yCirToynE4RE9XII_RAJJKsAEYg',
+    }).timeout(const Duration(seconds: 6));
     if (res.statusCode != 200) return;
-    final data = jsonDecode(utf8.decode(res.bodyBytes)) as Map<String, dynamic>;
+    final rows = jsonDecode(utf8.decode(res.bodyBytes)) as List<dynamic>;
+    if (rows.isEmpty) return;
+    final data =
+        (rows.first as Map<String, dynamic>)['data'] as Map<String, dynamic>;
     final cats = data['categories'] as Map<String, dynamic>?;
     final items = data['products'] as List<dynamic>?;
     if (cats == null || items == null || items.isEmpty) return;

@@ -31,25 +31,22 @@ input,textarea,select{width:100%;padding:8px;border:1px solid var(--pink);border
   <div><h1>لوحة تحكم دارفا</h1><p>اسحب المنتج بين الأقسام، عدّل الاسم والسعر والصورة، وبعدين دوس «نشر التعديلات».</p></div>
   <button class="gold" id="publish">نشر التعديلات</button>
 </header>
-<div class="bar">
-  <input id="token" type="password" placeholder="الصق مفتاح GitHub هنا (مرة واحدة)">
-  <button class="ghost" id="saveToken">حفظ المفتاح على جهازي</button>
-  <button id="addProduct">+ منتج جديد</button>
-  <button id="addCategory">+ قسم جديد</button>
-  <span class="small">المفتاح بيتحفظ في متصفحك بس، ومش بيتبعت لأي مكان غير GitHub.</span>
-</div>
+<div class="bar"><button id="addProduct">+ منتج جديد</button><button id="addCategory">+ قسم جديد</button><button class="ghost" id="logout">تسجيل خروج</button></div>
 <p id="msg">بنحمّل المنتجات…</p>
 <main class="board" id="board"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const OWNER='omartarek300005', REPO='test', PATH='app-data/products.json';
+const sb=supabase.createClient('https://osnukyeghckczebwyvmq.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zbnVreWVnaGNrY3plYnd5dm1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg4ODYxMjAsImV4cCI6MjExNDQ2MjEyMH0.dPgPFzOTgk36NC19yCirToynE4RE9XII_RAJJKsAEYg');
+sb.auth.getSession().then(({data})=>{if(!data.session)location.href='../login/';});
+document.addEventListener('DOMContentLoaded',()=>{const l=document.getElementById('logout');if(l)l.onclick=async()=>{await sb.auth.signOut();location.href='../login/';};});
 let data={categories:{},products:[]};
 const $=id=>document.getElementById(id);
-$('token').value=localStorage.getItem('darva_github_token')||'';
-$('saveToken').onclick=()=>{localStorage.setItem('darva_github_token',$('token').value.trim());msg('اتحفظ المفتاح على جهازك ✅');};
+
 function msg(t){$('msg').textContent=t;}
 async function load(){
-  const r=await fetch('../app-data/products.json?v='+Date.now());
-  data=await r.json(); render(); msg('جاهز. عدّل واسحب، وبعدين انشر.');
+  const {data:row}=await sb.from('app_data').select('data').eq('id','products').maybeSingle();
+  if(row&&row.data){data=row.data;}else{const r=await fetch('../app-data/products.json?v='+Date.now());data=await r.json();}
+  render(); msg('جاهز. عدّل واسحب، وبعدين انشر.');
 }
 function esc(s){return String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');}
 function render(){
@@ -99,19 +96,10 @@ $('addCategory').onclick=()=>{
   const key='cat'+Date.now().toString(36); data.categories[key]=label; render();
 };
 $('publish').onclick=async()=>{
-  const token=$('token').value.trim();
-  if(!token){msg('الصق مفتاح GitHub الأول فوق، وبعدين انشر.');return;}
-  localStorage.setItem('darva_github_token',token);
   msg('بننشر…');
-  try{
-    const api=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
-    const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
-    const cur=await (await fetch(api,{headers})).json();
-    const content=btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))));
-    const r=await fetch(api,{method:'PUT',headers,body:JSON.stringify({message:'Update Darva products from admin panel',content,sha:cur.sha,branch:'main'})});
-    if(!r.ok) throw new Error((await r.json()).message||r.status);
-    msg('اتنشر ✅ حدّث الأبلكيشن وهتلاقي التعديل ظاهر.');
-  }catch(e){msg('النشر ما تمش: '+e.message+' — اتأكد إن المفتاح صلاحيته Contents: Read and write على مستودع test.');}
+  const {error}=await sb.from('app_data').upsert({id:'products',data,updated_at:new Date().toISOString()});
+  if(error){msg('النشر ما تمش: '+error.message);return;}
+  msg('اتنشر ✅ حدّث الأبلكيشن وهتلاقي التعديل ظاهر.');
 };
 load().catch(e=>msg('ما قدرناش نحمّل المنتجات: '+e.message));
 </script>

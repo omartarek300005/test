@@ -34,7 +34,10 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px s
 <section class="card"><h2>الأقسام</h2><table><thead><tr><th>القسم</th><th>عدد المنتجات</th></tr></thead><tbody id="rows"></tbody></table></section>
 <section class="note"><b>الدخول لك انت بس:</b> أي حد يقدر يشوف صفحة اللوحة، لكن محدش يقدر ينشر أي تعديل غير بمفتاح GitHub بتاعك المحفوظ في متصفحك. من غير المفتاح زرار النشر مش هيشتغل.</section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const sb=supabase.createClient('https://osnukyeghckczebwyvmq.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zbnVreWVnaGNrY3plYnd5dm1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg4ODYxMjAsImV4cCI6MjExNDQ2MjEyMH0.dPgPFzOTgk36NC19yCirToynE4RE9XII_RAJJKsAEYg');
+sb.auth.getSession().then(({data})=>{if(!data.session)location.href='../login/';});
 fetch('../app-data/products.json?v='+Date.now()).then(r=>r.json()).then(d=>{
  const cats=Object.entries(d.categories).filter(([k])=>k!=='all');
  products.textContent=d.products.length; catsEl=cats.length;
