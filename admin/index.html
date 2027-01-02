@@ -16,12 +16,12 @@ button{background:linear-gradient(135deg,var(--mauve),#7A565E);color:#fff;border
 button.gold{background:linear-gradient(135deg,var(--gold),#A3844F);font-size:16px;padding:13px 26px}button.ghost{background:var(--beige);color:var(--deep);box-shadow:none}button.danger{background:#fff;color:#b3261e;border:1px solid #efc4c0;box-shadow:none}
 input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--beige);border-radius:11px;background:#FFFCF8}
 #msg{padding:6px 6vw 0;font-weight:800;color:var(--mauve)}
-.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;padding:24px 6vw 50px;align-items:start}
+.board{display:grid;grid-template-columns:1fr;gap:22px;padding:24px 6vw 50px;align-items:start;max-width:980px;margin:auto}
 .col{background:rgba(255,255,255,.65);border:2px dashed var(--pink);border-radius:22px;padding:16px;min-height:180px}
 .col.over{border-color:var(--gold);background:#fdf8ef}
 .col h2{margin:4px 4px 14px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
-.card{background:#fff;border:1px solid #fff;border-radius:18px;padding:14px;margin-bottom:14px;cursor:grab;box-shadow:0 10px 28px rgba(74,52,51,.10)}
-.card:active{cursor:grabbing}.card img{width:100%;height:165px;object-fit:cover;border-radius:13px;background:var(--beige)}
+.card{background:#fff;border:1px solid #fff;border-radius:16px;padding:12px 16px;margin-bottom:10px;cursor:grab;box-shadow:0 8px 22px rgba(74,52,51,.08);display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:start}
+.card:active{cursor:grabbing}.card img{width:92px;height:92px;object-fit:cover;border-radius:13px;background:var(--beige)} .card .fields{display:grid;grid-template-columns:2fr 1fr;gap:8px 14px} .card .wide{grid-column:1/-1} details{grid-column:1/-1} summary{cursor:pointer;font-weight:800;color:var(--mauve);padding:6px 0}
 .card label{font-size:13px;font-weight:800;display:block;margin:11px 0 5px;color:var(--mauve)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.small{font-size:13px;opacity:.85}
 </style>
@@ -72,12 +72,15 @@ function card(p){
   const el=document.createElement('article'); el.className='card'; el.draggable=true;
   el.ondragstart=e=>e.dataTransfer.setData('text/plain',p.id);
   el.innerHTML=`<img src="${esc(p.img)}" alt="">
-    <label>الاسم</label><input data-f="name" value="${esc(p.name)}">
+    <div class="fields">
+    <div><label>اسم المنتج</label><input data-f="name" value="${esc(p.name)}"></div>
+    <div><label>السعر (ر.س)</label><input data-f="price" type="number" min="0" value="${p.price}"></div>
+    <details><summary>تعديل الوصف والصورة والشارة</summary>
     <label>الوصف</label><textarea data-f="desc" rows="2">${esc(p.desc)}</textarea>
-    <div class="row"><div><label>السعر (ر.س)</label><input data-f="price" type="number" min="0" value="${p.price}"></div>
-    <div><label>شارة</label><input data-f="badge" value="${esc(p.badge)}" placeholder="جديد / مميز"></div></div>
+    <label>شارة</label><input data-f="badge" value="${esc(p.badge)}" placeholder="جديد / مميز">
     <label>رابط الصورة</label><input data-f="img" value="${esc(p.img)}">
-    <div class="row" style="margin-top:12px"><button class="ghost" data-act="dup">نسخ</button><button class="danger" data-act="del">حذف</button></div>`;
+    <div class="row" style="margin-top:12px"><button class="ghost" data-act="dup">نسخ</button><button class="danger" data-act="del">حذف</button></div>
+    </details></div>`;
   el.querySelectorAll('[data-f]').forEach(inp=>inp.oninput=()=>{
     p[inp.dataset.f]=inp.dataset.f==='price'?+inp.value||0:inp.value;
     if(inp.dataset.f==='img') el.querySelector('img').src=inp.value;
