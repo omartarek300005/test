@@ -1,11 +1,18 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دخول دارفا</title>
-<style>body{margin:0;font-family:system-ui,Tahoma;background:#F5EEE8;color:#6A4C4B;display:grid;place-items:center;min-height:100vh}
-.card{background:#fff;border:1px solid #E8DACF;border-radius:20px;padding:32px;width:min(420px,92vw);text-align:center}
-h1{color:#946C73}input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #D7B2AE;border-radius:10px;font:inherit;margin:8px 0;text-align:center}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#946C73;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-#codeBox{display:none}#msg{font-weight:600}</style></head>
+<style>@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root{--mauve:#946C73;--deep:#4A3433;--pink:#D7B2AE;--beige:#E8DACF;--off:#F7F1EA;--gold:#BB9C65;--card:#fff;--shadow:0 18px 45px rgba(74,52,51,.13)}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,system-ui,Tahoma;background:radial-gradient(900px 500px at 85% -10%,#E8DACF,transparent),var(--off);color:var(--deep)}
+button{font-family:inherit;transition:.2s}button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(148,108,115,.28)}
+input,textarea{font-family:inherit;outline:none}input:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 4px rgba(187,156,101,.18)}
+body{display:grid;place-items:center;min-height:100vh;padding:20px}
+.card{background:rgba(255,255,255,.94);border:1px solid #fff;border-radius:28px;padding:40px 36px;width:min(440px,94vw);text-align:center;box-shadow:var(--shadow)}
+h1{font-size:44px;letter-spacing:2px;color:var(--mauve);margin:0}h1:after{content:'';display:block;width:64px;height:3px;background:var(--gold);margin:14px auto;border-radius:99px}
+input{width:100%;padding:14px 16px;border:1.5px solid var(--beige);border-radius:14px;font-size:16px;margin:7px 0;text-align:center;background:#FFFCF8}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--mauve),#7A565E);color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin:6px 0}
+#send{background:#fff;color:var(--mauve);border:1.5px solid var(--pink);box-shadow:none}
+#codeBox{display:none}#msg{font-weight:700;color:var(--mauve);min-height:24px}</style></head>
 <body><main class="card"><h1>Darva</h1><p>دخول لوحة تحكم دارفا</p>
 <div id="emailBox"><input id="email" type="email" placeholder="الإيميل"><input id="password" type="password" placeholder="الباسورد"><button id="passLogin">دخول بالباسورد</button><p>أول مرة؟ اكتب باسورد جديد ودوس:</p><button id="passSignup">إنشاء الباسورد والدخول</button><p>أو</p><button id="send">ابعت لينك / كود على الإيميل</button></div>
 <div id="codeBox"><input id="code" inputmode="numeric" placeholder="كود التأكيد"><button id="verify">دخول</button></div>

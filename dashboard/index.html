@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Darva Main Dashboard</title>
-<style>
-:root{--mauve:#946C73;--deep:#6A4C4B;--pink:#D7B2AE;--beige:#E8DACF;--off:#F5EEE8;--gold:#BB9C65}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial;background:var(--off);color:var(--deep)}
-header{background:linear-gradient(135deg,var(--deep),var(--mauve));color:var(--off);padding:28px 24px}
-header h1{margin:0;font-size:30px}header p{opacity:.92}
-main{padding:24px;display:grid;gap:18px;max-width:1100px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--beige);border-radius:18px;padding:20px}
-.num{font-size:38px;font-weight:800;color:var(--mauve)}
-a.btn{display:inline-block;background:var(--mauve);color:#fff;text-decoration:none;padding:13px 20px;border-radius:12px;font-weight:700;margin:6px 0 6px 8px}
-a.gold{background:var(--gold)}a.ghost{background:var(--beige);color:var(--deep)}
-table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid var(--beige);text-align:right}
-.note{background:#fff8ec;border:1px solid var(--gold);border-radius:14px;padding:16px}
+<style>@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root{--mauve:#946C73;--deep:#4A3433;--pink:#D7B2AE;--beige:#E8DACF;--off:#F7F1EA;--gold:#BB9C65;--card:#fff;--shadow:0 18px 45px rgba(74,52,51,.13)}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,system-ui,Tahoma;background:radial-gradient(900px 500px at 85% -10%,#E8DACF,transparent),var(--off);color:var(--deep)}
+button{font-family:inherit;transition:.2s}button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(148,108,115,.28)}
+input,textarea{font-family:inherit;outline:none}input:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 4px rgba(187,156,101,.18)}
+header{background:linear-gradient(120deg,#4A3433,#946C73 65%,#BB9C65);color:#fff;padding:38px 6vw;box-shadow:var(--shadow)}
+header h1{margin:0;font-size:38px;font-weight:900}header p{opacity:.92;font-size:17px}
+main{padding:30px 6vw 50px;display:grid;gap:22px;max-width:1250px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card,#accessBox{background:var(--card);border:1px solid #fff;border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.num{font-size:46px;font-weight:900;color:var(--mauve);line-height:1.1}
+a.btn{display:inline-block;background:linear-gradient(135deg,var(--mauve),#7A565E);color:#fff;text-decoration:none;padding:14px 22px;border-radius:14px;font-weight:800;margin:6px 0 6px 8px}
+a.gold{background:linear-gradient(135deg,var(--gold),#A3844F)}a.ghost{background:var(--beige);color:var(--deep)}
+table{width:100%;border-collapse:collapse}td,th{padding:13px;border-bottom:1px solid var(--beige);text-align:right}
+.note{display:none}#accessList{list-style:none;padding:0}#accessList li{display:flex;justify-content:space-between;align-items:center;background:var(--off);border-radius:12px;padding:12px 16px;margin:8px 0}
+#accessList button{background:#fff;color:#b3261e;border:1px solid #efc4c0;border-radius:10px;padding:6px 14px;cursor:pointer;font-weight:700}
+#newEmail{padding:13px 16px;border:1.5px solid var(--beige);border-radius:14px;width:min(380px,80%);font-size:15px}
+#addAccess{padding:13px 20px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--mauve),#7A565E);color:#fff;font-weight:800;cursor:pointer}
 </style></head>
 <body>
 <header><h1>Darva Main Dashboard</h1><p>لوحة عمر الرئيسية لإدارة أبلكيشن دارفا</p></header>
@@ -33,10 +38,10 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px s
 </section>
 <section class="card"><h2>الأقسام</h2><table><thead><tr><th>القسم</th><th>عدد المنتجات</th></tr></thead><tbody id="rows"></tbody></table></section>
 <section class="note"><b>الدخول لك انت بس:</b> أي حد يقدر يشوف صفحة اللوحة، لكن محدش يقدر ينشر أي تعديل غير بمفتاح GitHub بتاعك المحفوظ في متصفحك. من غير المفتاح زرار النشر مش هيشتغل.</section>
-<section id="accessBox" style="background:#fff;border:1px solid #E8DACF;border-radius:16px;padding:20px;margin-top:20px">
+<section id="accessBox">
 <h2>صلاحيات الدخول</h2><p>ضيف إيميل أي حد عاوز تديله أكسيس يعدّل، وهو يعمل باسورد من صفحة الدخول بنفس الإيميل.</p>
-<input id="newEmail" type="email" placeholder="إيميل الشخص" style="padding:11px;border:1px solid #D7B2AE;border-radius:10px;width:min(360px,80%)">
-<button id="addAccess" style="padding:11px 18px;border:0;border-radius:10px;background:#946C73;color:#fff;font-weight:700;cursor:pointer">إضافة أكسيس</button>
+<input id="newEmail" type="email" placeholder="إيميل الشخص">
+<button id="addAccess">إضافة أكسيس</button>
 <p id="accessMsg"></p><ul id="accessList"></ul></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>

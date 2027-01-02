@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة تحكم دارفا</title>
-<style>
-:root{--mauve:#946C73;--deep:#6A4C4B;--pink:#D7B2AE;--beige:#E8DACF;--off:#F5EEE8;--gold:#BB9C65}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,Arial;background:var(--off);color:var(--deep)}
-header{background:var(--mauve);color:var(--off);padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--beige);align-items:center}
-button{background:var(--mauve);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:15px;cursor:pointer}
-button.gold{background:var(--gold)}button.ghost{background:var(--beige);color:var(--deep)}button.danger{background:#b3261e}
-input,textarea,select{width:100%;padding:8px;border:1px solid var(--pink);border-radius:8px;font:inherit;background:#fff}
-.bar input{width:320px;max-width:90vw}
-#msg{padding:0 20px;font-weight:600}
-.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:20px;align-items:start}
-.col{background:#fff;border:2px dashed var(--pink);border-radius:16px;padding:12px;min-height:160px}
+<style>@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root{--mauve:#946C73;--deep:#4A3433;--pink:#D7B2AE;--beige:#E8DACF;--off:#F7F1EA;--gold:#BB9C65;--card:#fff;--shadow:0 18px 45px rgba(74,52,51,.13)}
+*{box-sizing:border-box}body{margin:0;font-family:Tajawal,system-ui,Tahoma;background:radial-gradient(900px 500px at 85% -10%,#E8DACF,transparent),var(--off);color:var(--deep)}
+button{font-family:inherit;transition:.2s}button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(148,108,115,.28)}
+input,textarea{font-family:inherit;outline:none}input:focus,textarea:focus{border-color:var(--gold)!important;box-shadow:0 0 0 4px rgba(187,156,101,.18)}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(120deg,#4A3433,#946C73 70%,#BB9C65);color:#fff;padding:20px 6vw;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;box-shadow:var(--shadow)}
+header h1{margin:0;font-size:28px;font-weight:900}header p{margin:4px 0 0;opacity:.92}
+.bar{display:flex;flex-wrap:wrap;gap:10px;padding:16px 6vw;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border-bottom:1px solid var(--beige)}
+button{background:linear-gradient(135deg,var(--mauve),#7A565E);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer}
+button.gold{background:linear-gradient(135deg,var(--gold),#A3844F);font-size:16px;padding:13px 26px}button.ghost{background:var(--beige);color:var(--deep);box-shadow:none}button.danger{background:#fff;color:#b3261e;border:1px solid #efc4c0;box-shadow:none}
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--beige);border-radius:11px;background:#FFFCF8}
+#msg{padding:6px 6vw 0;font-weight:800;color:var(--mauve)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;padding:24px 6vw 50px;align-items:start}
+.col{background:rgba(255,255,255,.65);border:2px dashed var(--pink);border-radius:22px;padding:16px;min-height:180px}
 .col.over{border-color:var(--gold);background:#fdf8ef}
-.col h2{margin:4px 4px 12px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
-.card{background:var(--off);border:1px solid var(--beige);border-radius:14px;padding:12px;margin-bottom:12px;cursor:grab}
-.card:active{cursor:grabbing}.card img{width:100%;height:150px;object-fit:cover;border-radius:10px;background:var(--beige)}
-.card label{font-size:13px;font-weight:700;display:block;margin:10px 0 4px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.small{font-size:13px;opacity:.85}
+.col h2{margin:4px 4px 14px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.card{background:#fff;border:1px solid #fff;border-radius:18px;padding:14px;margin-bottom:14px;cursor:grab;box-shadow:0 10px 28px rgba(74,52,51,.10)}
+.card:active{cursor:grabbing}.card img{width:100%;height:165px;object-fit:cover;border-radius:13px;background:var(--beige)}
+.card label{font-size:13px;font-weight:800;display:block;margin:11px 0 5px;color:var(--mauve)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.small{font-size:13px;opacity:.85}
 </style>
 </head>
 <body>
